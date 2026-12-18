@@ -1,0 +1,22 @@
+# Usage:
+#   docker compose run --rm checks     # unit tests + failure scorecard (offline)
+#   docker compose run --rm demo       # simulated demo + dbt build + queries (offline)
+#   docker compose run --rm live       # REAL USGS data (needs outbound HTTPS); data kept in ./data
+# No secrets or API keys are used anywhere. USGS data needs no authentication.
+services:
+  checks:
+    build: .
+    command: ["make", "VENV=/usr/local", "test", "scorecard"]
+
+  demo:
+    build: .
+    command: ["make", "VENV=/usr/local", "demo", "ROOT=data_demo"]
+    # then: docker compose run --rm demo make VENV=/usr/local ROOT=data_demo gold queries verify replay
+    volumes:
+      - ./data_demo:/app/data_demo
+
+  live:
+    build: .
+    command: ["make", "VENV=/usr/local", "live"]
+    volumes:
+      - ./data:/app/data
