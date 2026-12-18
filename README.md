@@ -1,4 +1,4 @@
-# QuakeLedger
+# USGS Earthquake Data Pipeline (QuakeLedger)
 
 **A self-checking pipeline that keeps a public dataset trustworthy when its source silently rewrites history.**
 
